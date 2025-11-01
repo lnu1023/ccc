@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>迴旋・豐年 | 豐年祭的 C-Pop 復興計畫</title>
+    <style>
+        /* --- 基本樣式重設 --- */
+        body, h1, h2, h3, p, ul {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            line-height: 1.6;
+        }
+
+        body {
+            background-color: #121212; /* 深色背景 */
+            color: #E0E0E0; /* 淺色文字 */
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- 導覽列 --- */
+        nav {
+            background-color: #1F1F1F;
+            padding: 15px 0;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        nav a {
+            color: #FFFFFF;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #4CAF50; /* 亮綠色，呼應主題 */
+        }
+
+        /* --- 區塊通用樣式 --- */
+        section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #FFFFFF;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: #4CAF50; /* 亮綠色 */
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- 區塊一：首圖 (Hero) --- */
+        #hero {
+            background-color: #1a1a1a; /* 模擬背景圖的深色 */
+            padding: 100px 20px;
+        }
+
+        #hero h1 {
+            font-size: 4rem;
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        #hero h2 {
+            font-size: 1.5rem;
+            color: #E0E0E0;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            background-color: #4CAF50;
+            color: #FFFFFF;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #45a049;
+        }
+
+        /* --- 區塊二：關於計畫 --- */
+        #mission {
+            background-color: #1F1F1F;
+        }
+
+        #mission blockquote {
+            font-size: 1.2rem;
+            font-style: italic;
+            border-left: 4px solid #4CAF50;
+            padding-left: 15px;
+            margin: 20px auto;
+            max-width: 600px;
+            text-align: left;
+        }
+
+        /* --- 區塊三：主題歌曲 --- */
+        #song {
+            background-color: #121212;
+        }
+
+        .song-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 40px;
+            text-align: left;
+        }
+
+        .song-cover {
+            flex: 1;
+            min-width: 250px;
+            height: 300px;
+            background-color: #333;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+        }
+
+        .song-info {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .song-info .keywords {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #AAA;
+        }
+        
+        .music-player-placeholder {
+            width: 100%;
+            height: 80px;
+            background-color: #282828;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+
+        /* --- 歌詞區塊 --- */
+        .lyrics {
+            background-color: #1F1F1F;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: left;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .lyrics pre {
+            font-family: inherit;
+            font-size: 1rem;
+            color: #DDD;
+            white-space: pre-wrap; /* 自動換行 */
+            line-height: 1.8;
+        }
+
+        .lyrics strong {
+            color: #4CAF50;
+            font-weight: 600;
+        }
+
+        /* --- 區塊四：不只是一首歌 --- */
+        #more-than-song {
+            background-color: #1a1a1a;
+        }
+        
+        .features {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .feature-item {
+            flex-basis: 300px;
+        }
+        
+        .feature-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #333;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- 區塊五：立即行動 --- */
+        #final-call {
+            background-color: #1F1F1F;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .secondary-button {
+            background-color: transparent;
+            color: #4CAF50;
+            padding: 12px 25px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-radius: 50px;
+            border: 2px solid #4CAF50;
+            transition: all 0.3s ease;
+        }
+        
+        .secondary-button:hover {
+            background-color: #4CAF50;
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#hero">首頁</a>
+        <a href="#mission">關於計畫</a>
+        <a href="#song">主題歌曲</a>
+        <a href="#final-call">立即行動</a>
+    </nav>
+
+    <section id="hero">
+        <h1>傳統，也能很 C-Pop！</h1>
+        <h2>用你最熟悉的流行節拍，重新點燃豐年祭的傳承之火。</h2>
+        <a href="#song" class="cta-button">&gt; 立即聆聽：《迴旋・豐年》 &lt;</a>
+    </section>
+
+    <div class="container">
+        <section id="mission">
+            <h2>我們的任務：年輕人在哪裡？</h2>
+            <p>豐年祭是這片土地最美的慶典，但它正漸漸淡出年輕世代的視線。我們不希望文化只留在博物館裡。我們相信，傳統不該是束縛，而是靈感的源泉。</p>
+            <h3>我們的目標</h3>
+            <blockquote>
+                用音樂搭起橋樑。
+                我們不用說教，我們用年輕人最愛的流行音樂 (C-Pop / EDM)，結合原民古調的靈魂，創作出能讓身體自然律動的歌曲，邀請你「親自體驗」這場盛宴。
+            </blockquote>
+        </section>
+
+        <section id="song">
+            <h2>主題歌曲：《迴旋・豐年》</h2>
+            <p>這不只是一首歌，這是一張通往部落的邀請函。</p>
+            
+            <div class="song-container">
+                <div class="song-cover">
+                    [ 歌曲封面視覺 ]
+                </div>
+                <div class="song-info">
+                    <h3>風格定位</h3>
+                    <p><strong>Tropical House / EDM 融合原民吟唱</strong></p>
+                    <ul>
+                        <li><strong>曲風：</strong> 輕快、律動感強的電子節拍，穿插傳統吟唱與鼓聲。</li>
+                        <li><strong>關鍵字：</strong> <span class="keywords">#CityEscape #真實 #汗水 #部落 #Ilhaisin #小米酒</span></li>
+                    </ul>
+                    
+                    <iframe style="border-radius:12px" 
+    src="https://youtube.com/shorts/gy0bscSvmH4" 
+    width="100%" 
+    height="152" 
+    frameBorder="0" 
+    allowfullscreen="" 
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+                </div>
+            </div>
+
+            <div class="lyrics">
+                <h3>歌曲歌詞：《迴旋・豐年》</h3>
+                <pre>
+<strong>(Verse 1 - 饒舌)</strong>
+Yo，都市的訊號每天在爆炸 (Boom!)
+霓虹燈太亮 讓我看不清步伐
+手機裡的訊息 快速又虛假
+需要一次 “City Escape” 讓靈魂放個假
+
+我飛越水泥叢林 追逐新的信仰
+聽說在東方的山腳 有最原始的光
+那裡的節奏 不靠冰冷的儀表
+是腳踩著泥土 身體自然協調 (Yeah!)
+( ... 略 ... )
+
+<strong>(Pre-Chorus - 導歌)</strong>
+看見那火光 圍繞成一個圈
+古老的歌聲 穿過時間的間
+( ... 略 ... )
+
+<strong>(Chorus - 副歌)</strong>
+喔！讓我們 「Ilhaisin」 (伊拉仙) 舉起手
+這是慶祝豐收 最熱烈的問候
+跟著節奏舞動 直到太陽再一次等候
+拋開所有防備 跟著 「 歌與舞 」 一起走！
+今晚不醉不休 慶祝我們豐收
+「小米酒」 入喉 (Cheers!) 我們都是自由的野獸！
+( ... 略 ... )
+
+<strong>(Verse 2 - 饒舌)</strong>
+看見長輩臉上 刻下的驕傲線條
+他們的手 帶著土地的味道在召喚
+( ... 略 ... )
+
+<strong>(Bridge - 過門)</strong>
+(低語/念白): 「團結吧，年輕的心。」
+
+( ... 歌詞的其餘部分 ... )
+
+<strong>(Outro - 尾奏)</strong>
+(和聲): 迴旋... 豐年... 我們的時間...
+                </pre>
+            </div>
+        </section>
+
+        <section id="more-than-song">
+            <h2>聽完歌，然後呢？</h2>
+            <p>這首歌是起點，真正的感動在<strong>現場</strong>。</p>
+            
+            <div class="features">
+                <div class="feature-item">
+                    <h3>#迴旋豐年 Dance Challenge</h3>
+                    <div class="feature-placeholder">[ 短影片範例 ]</div>
+                    <p>我們為副歌設計了超簡單的舞蹈！拿起手機，拍下你的舞步，標記 #迴旋豐年！</p>
+                </div>
+                <div class="feature-item">
+                    <h3>視覺混搭 (Visual Mix)</h3>
+                    <div class="feature-placeholder">[ 混搭時尚照片 ]</div>
+                    <p>誰說傳統不能潮？用《迴旋・豐年》當 BGM，秀出你混搭的時尚態度！</p>
+                </div>
+                <div class="feature-item">
+                    <h3>親身體驗 (Join Us)</h3>
+                    <div class="feature-placeholder">[ 豐年祭現場照片 ]</div>
+                    <p>查詢豐年祭時程，放下手機，來現場用汗水交換真實的感動。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="final-call">
+            <h2>加入我們，讓傳統「迴旋」！</h2>
+            <div class="button-group">
+                <a href="https://www.instagram.com/your_project_page" class="secondary-button" target="_blank">[ 關注我們的 IG ]</a>
+
+
+                <a href="https://www.taiwan.net.tw/m1.aspx?sNo=0001023" class="secondary-button" target="_blank">[ 查看全台豐年祭地圖 ]</a>
+                <a href="https://www.facebook.com/your_project_page" class="secondary-button" target="_blank">[ 我們的 Facebook ]</a>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
